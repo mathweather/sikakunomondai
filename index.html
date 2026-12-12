@@ -288,10 +288,10 @@
       <div class="row">
         <div class="row-label">答えが出るまで</div>
         <div class="opts" data-key="qSec">
-          <button type="button" data-val="5">5秒</button>
           <button type="button" data-val="4">4秒</button>
           <button type="button" data-val="3">3秒</button>
           <button type="button" data-val="2">2秒</button>
+          <button type="button" data-val="1.5">1.5秒</button>
         </div>
       </div>
       <div class="row">
@@ -411,7 +411,7 @@
   var DEFAULTS = { level:"normal", kind:"mix", count:10, qSec:4, aSec:2, sound:true };
   var LEVEL_NAME = { normal:"ふつう", hard:"むずかしい", mix:"全部まぜる" };
   var KIND_NAME = { add:"たす", sub:"ひく", mul:"かける", div:"わる", mix:"全部まぜる" };
-  var ALLOWED = { level:["normal","hard","mix"], kind:["add","sub","mul","div","mix"], count:[10,20,30], qSec:[5,4,3,2], aSec:[2,1] };
+  var ALLOWED = { level:["normal","hard","mix"], kind:["add","sub","mul","div","mix"], count:[10,20,30], qSec:[4,3,2,1.5], aSec:[2,1] };
   var TEXT_KEYS = { level:true, kind:true };
 
   function loadSettings(){
@@ -584,7 +584,7 @@
   /* 1回にかかる時間（例：10問 × 6秒 ＝ 約1分） */
   function estimateText(){
     var per = settings.qSec + settings.aSec;
-    var total = settings.count * per;
+    var total = Math.round(settings.count * per);
     var m = Math.floor(total / 60), s = total % 60;
     var t = m === 0 ? s + "秒" : m + "分" + (s ? s + "秒" : "");
     return settings.count + "問 × " + per + "秒 ＝ 約" + t;
