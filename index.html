@@ -244,6 +244,18 @@
     .list-btns{flex-wrap:nowrap}
     .list-btns button{min-height:38px;font-size:14px;white-space:nowrap}
   }
+  /* このアプリについて（最初の画面だけ） */
+  .about-app { width: 100%; max-width: 640px; margin: 16px auto 0; text-align: left; color: inherit;
+    border: 1px solid rgba(128,128,128,.45); border-radius: 12px; background: rgba(128,128,128,.10); }
+  .about-app summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px; font-weight: bold; font-size: 16px; list-style: none; }
+  .about-app summary::-webkit-details-marker { display: none; }
+  .about-app summary::before { content: "▶"; font-size: .8em; transition: transform .15s; }
+  .about-app[open] summary::before { transform: rotate(90deg); }
+  .about-app summary:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; border-radius: 12px; }
+  .about-app dl { margin: 0; padding: 0 16px 14px; font-size: 15px; line-height: 1.7; }
+  .about-app dt { margin: 8px 0 0; font-weight: bold; }
+  .about-app dd { margin: 2px 0 0; padding: 0; }
 </style>
 </head>
 <body>
@@ -307,6 +319,14 @@
         <button class="btn-start" type="button" id="btn-start">▶ スタート</button>
       </div>
     </div>
+    <details class="about-app">
+      <summary>このアプリについて</summary>
+      <dl>
+        <dt>どんなアプリ？</dt><dd>□にあてはまる数を求める計算を、フラッシュ形式で次々に解く練習アプリです。</dd>
+        <dt>使い方</dt><dd>難しさ・計算の種類・問題数を選んでスタート。問題のあとに答えが表示されます。</dd>
+        <dt>授業での使い方の例</dt><dd>逆算の考え方の練習や、方程式の学習につなげる導入に。</dd>
+      </dl>
+    </details>
   </section>
 
   <!-- 出題画面 -->
